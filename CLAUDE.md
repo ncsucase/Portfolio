@@ -20,7 +20,7 @@ src/
 └── App.jsx
 
 ## Design System
-- Light and dark mode via CSS custom properties toggled on <html> class
+- Single light appearance: one set of CSS custom properties on `:root`. No theming or dark mode
 - No third-party UI library — custom tokens only
 - Tokens cover: colors, type scale, spacing
 
@@ -51,30 +51,30 @@ Each story page should support:
 ## SVG Guidelines
 
 ### Why CSS tokens work in SVGs
-SVGs are imported with `?react` (e.g., `import Foo from './foo.svg?react'`), which renders them as inline SVG elements in the DOM. CSS custom properties defined on `:root` and `html.dark` cascade into them correctly, so `var(--token)` works in SVG attributes and `style=""` blocks.
+SVGs are imported with `?react` (e.g., `import Foo from './foo.svg?react'`), which renders them as inline SVG elements in the DOM. CSS custom properties defined on `:root` cascade into them correctly, so `var(--token)` works in SVG attributes and `style=""` blocks.
 
 ### Token reference
 
-| Role | Token | Light | Dark |
-|---|---|---|---|
-| Page background | `--bg` | #fff | #1F1F1F |
-| Deep background / tracks | `--bg-deep` | #F2F2F2 | #2B2B2B |
-| Body text | `--text` | rgba(0,0,0,0.8) | rgba(255,255,255,0.8) |
-| Borders / dividers | `--border` | rgba(0,0,0,0.1) | rgba(255,255,255,0.2) |
-| Success (dots, arcs) | `--color-success` | #34C759 | #30D158 |
-| Caution | `--color-caution` | #FFCC00 | #FFD60A |
-| Warning | `--color-warning` | #FF9500 | #FF9F0A |
-| Error | `--color-error` | #FF3B30 | #FF453A |
-| Success glow shadow | `--arc-glow-green` | rgba(30,150,60,0.35) | rgba(50,210,100,0.5) |
-| Caution glow shadow | `--arc-glow-yellow` | rgba(180,140,0,0.35) | rgba(255,210,50,0.5) |
-| Warning glow shadow | `--arc-glow-orange` | rgba(200,120,0,0.35) | rgba(255,180,50,0.5) |
-| Error glow shadow | `--arc-glow-red` | rgba(220,60,30,0.35) | rgba(255,120,50,0.5) |
-| Ring inner shadow | `--ring-inner-shadow` | rgba(0,0,0,0.15) | (inherits) |
-| Ring inner highlight | `--ring-inner-highlight` | rgba(255,255,255,0.2) | (inherits) |
-| Text on vibrant/gradient surfaces | `--text-on-vibrant` | rgba(0,0,0,0.8) | rgba(0,0,0,0.8) |
+| Role | Token | Value |
+|---|---|---|
+| Page background | `--bg` | #fff |
+| Deep background / tracks | `--bg-deep` | #F2F2F2 |
+| Body text | `--text` | rgba(0,0,0,0.8) |
+| Borders / dividers | `--border` | rgba(0,0,0,0.1) |
+| Success (dots, arcs) | `--color-success` | #34C759 |
+| Caution | `--color-caution` | #FFCC00 |
+| Warning | `--color-warning` | #FF9500 |
+| Error | `--color-error` | #FF3B30 |
+| Success glow shadow | `--arc-glow-green` | rgba(30,150,60,0.35) |
+| Caution glow shadow | `--arc-glow-yellow` | rgba(180,140,0,0.35) |
+| Warning glow shadow | `--arc-glow-orange` | rgba(200,120,0,0.35) |
+| Error glow shadow | `--arc-glow-red` | rgba(220,60,30,0.35) |
+| Ring inner shadow | `--ring-inner-shadow` | rgba(0,0,0,0.15) |
+| Ring inner highlight | `--ring-inner-highlight` | rgba(255,255,255,0.2) |
+| Text on vibrant/gradient surfaces | `--text-on-vibrant` | rgba(0,0,0,0.8) |
 
 ### Dark-only visuals
-For SVGs designed for a dark-only product, still use tokens, and add `theme: 'dark'` to the `inline-svg` block. This applies the `.force-dark` class (dark token values regardless of page theme) and places the SVG on a `--bg` panel so it reads in light mode.
+For SVGs depicting a client's dark-only product, still use tokens, and add `darkPanel: true` to the `inline-svg` block. This applies the `.dark-panel` class (a scoped dark palette) and places the SVG on a dark `--bg` panel. It is an illustration option, not a site theme.
 
 ### ID suffix convention
 Every SVG must use a **unique per-file suffix** on all `id` attributes. All SVGs imported via `?react` share the same DOM — duplicate IDs cause gradients and filters to resolve to the wrong definition.

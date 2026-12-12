@@ -110,7 +110,7 @@ export default function StoryRenderer({ blocks }) {
                     {block.subtitle && <p className="story-figure-subtitle">{block.subtitle}</p>}
                   </div>
                 )}
-                <div className={`story-figure-container${block.theme === 'dark' ? ' force-dark story-figure-dark' : ''}`} style={{
+                <div className={`story-figure-container${block.darkPanel ? ' dark-panel story-figure-dark-panel' : ''}`} style={{
                   ...(block.align ? { display: 'flex', justifyContent: block.align } : {}),
                   ...(block.maxWidth != null ? { maxWidth: block.maxWidth } : {}),
                   ...(block.minWidth != null ? { minWidth: block.minWidth } : {}),

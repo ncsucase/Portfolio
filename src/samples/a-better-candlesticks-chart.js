@@ -58,8 +58,8 @@ export const content = [
   {
     type: 'columns',
     columns: [
-      [{ type: 'inline-svg', name: 'exampleBullishGradient', theme: 'dark', alt: 'Bullish candle: gradient convention that brightens toward the close at the top', title: 'Bullish', maxHeight: `220px`, }],
-      [{ type: 'inline-svg', name: 'exampleBearishGradient', theme: 'dark', alt: 'Bearish candle: gradient convention that brightens toward the close at the bottom', title: 'Bearish', maxHeight: `220px`, }],
+      [{ type: 'inline-svg', name: 'exampleBullishGradient', darkPanel: true, alt: 'Bullish candle: gradient convention that brightens toward the close at the top', title: 'Bullish', maxHeight: `220px`, }],
+      [{ type: 'inline-svg', name: 'exampleBearishGradient', darkPanel: true, alt: 'Bearish candle: gradient convention that brightens toward the close at the bottom', title: 'Bearish', maxHeight: `220px`, }],
     ],
   },
   {
@@ -73,8 +73,8 @@ export const content = [
   {
     type: 'columns',
     columns: [
-      [{ type: 'inline-svg', name: 'typicalCandlestickChart', theme: 'dark', alt: 'Typical red and green candlestick chart', title: 'Typical', maxHeight: `260px`, }],
-      [{ type: 'inline-svg', name: 'newCandlestickChart', theme: 'dark', alt: 'Monochrome gradient candlestick chart', title: 'Better', maxHeight: `260px`, }],
+      [{ type: 'inline-svg', name: 'typicalCandlestickChart', darkPanel: true, alt: 'Typical red and green candlestick chart', title: 'Typical', maxHeight: `260px`, }],
+      [{ type: 'inline-svg', name: 'newCandlestickChart', darkPanel: true, alt: 'Monochrome gradient candlestick chart', title: 'Better', maxHeight: `260px`, }],
     ],
   },
 ]
