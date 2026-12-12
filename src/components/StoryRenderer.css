@@ -58,9 +58,9 @@
   margin: 0 auto;
 }
 
-/* Dark-only visual (block.theme: 'dark'): sits on a dark panel so it reads in light mode.
-   Panel uses --bg so SVG fades to --bg blend into it; in dark mode it matches the page. */
-.story-figure .story-figure-dark {
+/* Dark panel (block.darkPanel): visuals of a client's dark-only UI sit on a dark panel.
+   Panel uses --bg from the .dark-panel palette so SVG fades to --bg blend into it. */
+.story-figure .story-figure-dark-panel {
   background: var(--bg);
   border-radius: var(--radius-md);
   padding: var(--space-5);

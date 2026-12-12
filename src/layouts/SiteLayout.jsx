@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useOutlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import Header from '../components/Header'
@@ -15,26 +15,9 @@ export default function SiteLayout() {
   const { authed } = useAuth()
   const location = useLocation()
 
-  const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem('theme')
-    if (saved === 'light' || saved === 'dark') return saved
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  })
-
-  const handleThemeChange = (newTheme) => {
-    setTheme(newTheme)
-    localStorage.setItem('theme', newTheme)
-  }
-
-  useEffect(() => {
-    const root = document.documentElement
-    root.classList.toggle('dark', theme === 'dark')
-    root.classList.toggle('light', theme === 'light')
-  }, [theme])
-
   return (
     <div className="site-layout">
-      <Header theme={theme} onThemeChange={handleThemeChange} />
+      <Header />
       <main className="site-main page-container">
         <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
           <motion.div

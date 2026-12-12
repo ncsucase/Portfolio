@@ -172,7 +172,7 @@
 
   font: 18px/1.45 var(--font-ui);
   letter-spacing: 0.18px;
-  color-scheme: light dark;
+  color-scheme: light;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
@@ -185,10 +185,9 @@
   }
 }
 
-/* .force-dark pins a subtree to dark tokens regardless of the page theme
-   (e.g. visuals designed for a client's dark-only UI) */
-html.dark,
-.force-dark {
+/* .dark-panel scopes a subtree to a dark palette. It is NOT a site theme: it is
+   used only for illustrations of a client's dark-only product UI. */
+.dark-panel {
   /* Colors */
   --color-blue: #0A84FF;
   --color-brown: #AC8E68;
@@ -295,8 +294,8 @@ html.dark,
 }
 
 /* Tokens that alias other tokens resolve where they're declared (:root),
-   so a nested .force-dark must re-declare them to pick up the dark palette */
-.force-dark {
+   so a nested .dark-panel must re-declare them to pick up the dark palette */
+.dark-panel {
   color-scheme: dark;
   --color-error: var(--color-red);
   --color-warning: var(--color-orange);

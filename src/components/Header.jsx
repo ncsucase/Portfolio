@@ -1,10 +1,9 @@
 import { NavLink, useLocation } from 'react-router-dom'
 import Logo from '../assets/logo.svg?react'
 import Icon from './Icon'
-import ThemeToggle from './ThemeToggle'
 import './Header.css'
 
-export default function Header({ theme, onThemeChange }) {
+export default function Header() {
   const location = useLocation()
   const isStory = location.pathname.startsWith('/stories/')
 
@@ -35,7 +34,6 @@ export default function Header({ theme, onThemeChange }) {
             Work
           </NavLink>
         </nav>
-        <ThemeToggle theme={theme} onChange={onThemeChange} />
       </div>
     </header>
   )
